@@ -1,0 +1,378 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA000001AAAA0001AAAA0001 /* PhotoSifterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001AAAA0001AAAA0001 /* PhotoSifterApp.swift */; };
+		AA000002AAAA0001AAAA0001 /* SifterModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000002AAAA0001AAAA0001 /* SifterModel.swift */; };
+		AA000003AAAA0001AAAA0001 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000003AAAA0001AAAA0001 /* Views.swift */; };
+		AA000021AAAA0001AAAA0001 /* PhotoSifterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001AAAA0001AAAA0001 /* PhotoSifterApp.swift */; };
+		AA000022AAAA0001AAAA0001 /* SifterModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000002AAAA0001AAAA0001 /* SifterModel.swift */; };
+		AA000023AAAA0001AAAA0001 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000003AAAA0001AAAA0001 /* Views.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AB000001AAAA0001AAAA0001 /* PhotoSifterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSifterApp.swift; sourceTree = "<group>"; };
+		AB000002AAAA0001AAAA0001 /* SifterModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SifterModel.swift; sourceTree = "<group>"; };
+		AB000003AAAA0001AAAA0001 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		AC000001AAAA0001AAAA0001 /* PhotoSifter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotoSifter.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AC000002AAAA0001AAAA0001 /* PhotoSifter-iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "PhotoSifter-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AD000001AAAA0001AAAA0001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD000002AAAA0001AAAA0001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AE000001AAAA0001AAAA0001 = {
+			isa = PBXGroup;
+			children = (
+				AE000002AAAA0001AAAA0001 /* PhotoSifter */,
+				AE000003AAAA0001AAAA0001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AE000002AAAA0001AAAA0001 /* PhotoSifter */ = {
+			isa = PBXGroup;
+			children = (
+				AB000001AAAA0001AAAA0001 /* PhotoSifterApp.swift */,
+				AB000002AAAA0001AAAA0001 /* SifterModel.swift */,
+				AB000003AAAA0001AAAA0001 /* Views.swift */,
+			);
+			path = PhotoSifter;
+			sourceTree = "<group>";
+		};
+		AE000003AAAA0001AAAA0001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AC000001AAAA0001AAAA0001 /* PhotoSifter.app */,
+				AC000002AAAA0001AAAA0001 /* PhotoSifter-iOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AF000001AAAA0001AAAA0001 /* PhotoSifter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0000003AAAA0001AAAA0001 /* Build configuration list for PBXNativeTarget "PhotoSifter" */;
+			buildPhases = (
+				B1000001AAAA0001AAAA0001 /* Sources */,
+				AD000001AAAA0001AAAA0001 /* Frameworks */,
+				B1000002AAAA0001AAAA0001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PhotoSifter;
+			productName = PhotoSifter;
+			productReference = AC000001AAAA0001AAAA0001 /* PhotoSifter.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AF000002AAAA0001AAAA0001 /* PhotoSifter-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0000004AAAA0001AAAA0001 /* Build configuration list for PBXNativeTarget "PhotoSifter-iOS" */;
+			buildPhases = (
+				B1000003AAAA0001AAAA0001 /* Sources */,
+				AD000002AAAA0001AAAA0001 /* Frameworks */,
+				B1000004AAAA0001AAAA0001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "PhotoSifter-iOS";
+			productName = PhotoSifter;
+			productReference = AC000002AAAA0001AAAA0001 /* PhotoSifter-iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B0000001AAAA0001AAAA0001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					AF000001AAAA0001AAAA0001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = B0000002AAAA0001AAAA0001 /* Build configuration list for PBXProject "PhotoSifter" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AE000001AAAA0001AAAA0001;
+			productRefGroup = AE000003AAAA0001AAAA0001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AF000001AAAA0001AAAA0001 /* PhotoSifter */,
+				AF000002AAAA0001AAAA0001 /* PhotoSifter-iOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B1000002AAAA0001AAAA0001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B1000004AAAA0001AAAA0001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B1000001AAAA0001AAAA0001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000001AAAA0001AAAA0001 /* PhotoSifterApp.swift in Sources */,
+				AA000002AAAA0001AAAA0001 /* SifterModel.swift in Sources */,
+				AA000003AAAA0001AAAA0001 /* Views.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B1000003AAAA0001AAAA0001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000021AAAA0001AAAA0001 /* PhotoSifterApp.swift in Sources */,
+				AA000022AAAA0001AAAA0001 /* SifterModel.swift in Sources */,
+				AA000023AAAA0001AAAA0001 /* Views.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B2000001AAAA0001AAAA0001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B2000002AAAA0001AAAA0001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = s;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		B2000003AAAA0001AAAA0001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PhotoSifter;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "PhotoSifter shows your photos one by one so you can delete, keep, or file them into an album to free up iCloud space.";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.ontiveros.photosifter;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B2000004AAAA0001AAAA0001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PhotoSifter;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "PhotoSifter shows your photos one by one so you can delete, keep, or file them into an album to free up iCloud space.";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.ontiveros.photosifter;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B2000005AAAA0001AAAA0001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = KU89763Y87;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PhotoSifter;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "PhotoSifter shows your photos one by one so you can delete, keep, or file them into an album to free up iCloud space.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "local.ontiveros.photosifter-ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B2000006AAAA0001AAAA0001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = KU89763Y87;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PhotoSifter;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "PhotoSifter shows your photos one by one so you can delete, keep, or file them into an album to free up iCloud space.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "local.ontiveros.photosifter-ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B0000002AAAA0001AAAA0001 /* Build configuration list for PBXProject "PhotoSifter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B2000001AAAA0001AAAA0001 /* Debug */,
+				B2000002AAAA0001AAAA0001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0000003AAAA0001AAAA0001 /* Build configuration list for PBXNativeTarget "PhotoSifter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B2000003AAAA0001AAAA0001 /* Debug */,
+				B2000004AAAA0001AAAA0001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0000004AAAA0001AAAA0001 /* Build configuration list for PBXNativeTarget "PhotoSifter-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B2000005AAAA0001AAAA0001 /* Debug */,
+				B2000006AAAA0001AAAA0001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B0000001AAAA0001AAAA0001 /* Project object */;
+}
