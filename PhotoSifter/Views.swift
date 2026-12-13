@@ -3,6 +3,7 @@ import Photos
 import AVKit
 #if os(iOS)
 import UIKit
+import AVFoundation
 #endif
 
 // MARK: - Start
@@ -432,6 +433,15 @@ struct PlatformVideoPlayer: View {
 
     var body: some View {
         VideoPlayer(player: AVPlayer(url: url))
+            .onAppear(perform: configureAudioSession)
+    }
+
+    private func configureAudioSession() {
+        // Without an explicit category, iOS keeps playback routed to the
+        // silent/ringer switch state, which mutes video audio.
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .moviePlayback, options: [])
+        try? session.setActive(true)
     }
 }
 #endif
