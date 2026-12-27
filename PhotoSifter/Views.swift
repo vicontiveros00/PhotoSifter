@@ -126,7 +126,7 @@ struct SiftView: View {
         VStack(spacing: 6) {
             #if os(macOS)
             HStack {
-                Text("\(model.index + 1) of \(model.queue.count)")
+                positionText
                     .monospacedDigit()
                 Spacer()
                 Text("deleted \(model.deletedCount)   ·   kept \(model.keptCount)   ·   to album \(model.albumCount)")
@@ -135,7 +135,7 @@ struct SiftView: View {
             }
             .font(.callout)
             #else
-            Text("\(model.index + 1) of \(model.queue.count)")
+            positionText
                 .monospacedDigit()
                 .font(.callout)
             Text("deleted \(model.deletedCount) · kept \(model.keptCount) · album \(model.albumCount)")
@@ -152,80 +152,108 @@ struct SiftView: View {
         .padding(.vertical, 12)
     }
 
+    private var positionText: Text {
+        // grouped() would render e.g. "13 596" with locale separators; keep it plain
+        Text("\(model.index + 1) of \(model.queue.count.formatted(.number.grouping(.never)))")
+    }
+
+    // MARK: Action buttons
+
+    private var deleteButton: some View {
+        Button {
+            if model.deleteArmed {
+                Task { await model.deleteCurrent() }
+            } else {
+                model.armDelete()
+            }
+        } label: {
+            Label(model.deleteArmed ? "Really?" : "Delete",
+                  systemImage: model.deleteArmed ? "exclamationmark.triangle" : "trash")
+                .lineLimit(1)
+        }
+        .buttonStyle(.bordered)
+        .tint(model.deleteArmed ? .red : .secondary)
+        .keyboardShortcut("d", modifiers: [])
+    }
+
+    private var keepButton: some View {
+        Button {
+            model.keep()
+        } label: {
+            Label("Keep", systemImage: "checkmark")
+                .lineLimit(1)
+        }
+        .buttonStyle(.borderedProminent)
+        .keyboardShortcut(.space, modifiers: [])
+    }
+
+    private var albumMenu: some View {
+        Menu {
+            ForEach(model.albums, id: \.self) { album in
+                Button(album.localizedTitle?.isEmpty == false ? album.localizedTitle! : "(untitled)") {
+                    Task { await model.keepAndAlbum(album) }
+                }
+            }
+            Divider()
+            Button("New album…") { showingNewAlbum = true }
+        } label: {
+            Label(albumButtonTitle, systemImage: "folder.badge.plus")
+                .lineLimit(1)
+        }
+        .buttonStyle(.bordered)
+        .keyboardShortcut("a", modifiers: [])
+    }
+
+    private var albumButtonTitle: String {
+        #if os(macOS)
+        "Keep + Album"
+        #else
+        "Album"
+        #endif
+    }
+
+    private var stopButton: some View {
+        Button {
+            model.stopToStart()
+        } label: {
+            Label("Stop", systemImage: "stop")
+                #if os(macOS)
+                .lineLimit(1)
+                #else
+                .labelStyle(.iconOnly)
+                #endif
+        }
+        .buttonStyle(.bordered)
+        .keyboardShortcut(.escape, modifiers: [])
+    }
+
+    // MARK: Layouts
+
     private var controls: some View {
-        HStack(spacing: 12) {
-            Button {
-                if model.deleteArmed {
-                    Task { await model.deleteCurrent() }
-                } else {
-                    model.armDelete()
-                }
-            } label: {
-                Label(model.deleteArmed ? "Really delete?" : "Delete",
-                      systemImage: model.deleteArmed ? "exclamationmark.triangle" : "trash")
-                    .applyMacButtonWidth()
-            }
-            .buttonStyle(.bordered)
-            .tint(model.deleteArmed ? .red : .secondary)
-            .keyboardShortcut("d", modifiers: [])
-
-            Button {
-                model.keep()
-            } label: {
-                Label("Keep", systemImage: "checkmark")
-                    .applyMacButtonWidth()
-            }
-            .buttonStyle(.borderedProminent)
-            .keyboardShortcut(.space, modifiers: [])
-
-            Menu {
-                ForEach(model.albums, id: \.self) { album in
-                    Button(album.localizedTitle?.isEmpty == false ? album.localizedTitle! : "(untitled)") {
-                        Task { await model.keepAndAlbum(album) }
-                    }
-                }
-                Divider()
-                Button("New album…") { showingNewAlbum = true }
-            } label: {
-                #if os(macOS)
-                Label("Keep + Album", systemImage: "folder.badge.plus")
-                    .frame(minWidth: 110)
-                #else
-                Label("Album", systemImage: "folder.badge.plus")
-                #endif
-            }
-            .buttonStyle(.bordered)
-            .keyboardShortcut("a", modifiers: [])
-
-            #if os(macOS)
+        #if os(macOS)
+        HStack(spacing: 16) {
+            deleteButton.frame(minWidth: 110)
+            keepButton.frame(minWidth: 110)
+            albumMenu.frame(minWidth: 110)
             Spacer()
-            #endif
-
-            Button {
-                model.stopToStart()
-            } label: {
-                #if os(macOS)
-                Label("Stop", systemImage: "stop")
-                #else
-                Label("Stop", systemImage: "stop")
-                    .labelStyle(.iconOnly)
-                #endif
-            }
-            .buttonStyle(.bordered)
-            .keyboardShortcut(.escape, modifiers: [])
+            stopButton
         }
         .controlSize(.large)
         .padding(20)
-    }
-}
-
-private extension View {
-    @ViewBuilder
-    func applyMacButtonWidth() -> some View {
-        #if os(macOS)
-        self.frame(minWidth: 110)
         #else
-        self
+        HStack(spacing: 10) {
+            deleteButton
+                .frame(maxWidth: .infinity)
+            keepButton
+                .frame(maxWidth: .infinity)
+            albumMenu
+                .frame(maxWidth: .infinity)
+            stopButton
+                .fixedSize()
+        }
+        .controlSize(.large)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
         #endif
     }
 }
