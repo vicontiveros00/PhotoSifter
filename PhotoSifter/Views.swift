@@ -21,7 +21,7 @@ struct StartView: View {
             VStack(spacing: 6) {
                 Text("PhotoSifter")
                     .font(.largeTitle.bold())
-                Text("Review your photos one by one, in random order. Delete to free up iCloud space, keep, or file into an album.")
+                Text("Review your photos one by one — in random order or largest first. Delete to free up iCloud space, keep, or file into an album.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -36,6 +36,14 @@ struct StartView: View {
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 460)
             } else {
+                Picker("Order", selection: $model.mode) {
+                    ForEach(SiftMode.allCases) { mode in
+                        Text(mode.rawValue).tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .frame(maxWidth: 320)
+
                 HStack {
                     Toggle("Include videos", isOn: $model.includeVideos)
                     Toggle("Download original before deleting (safety copy)", isOn: $model.safeBeforeDelete)
@@ -61,11 +69,17 @@ struct StartView: View {
                     if !model.accessDenied { await model.start() }
                 }
             } label: {
-                Text(model.accessDenied ? "I've granted access — start" : "Start sifting")
-                    .frame(minWidth: 180)
+                if model.sizeLoading {
+                    Text("Calculating sizes… \(Int(model.sizeLoadFraction * 100))%")
+                        .frame(minWidth: 220)
+                } else {
+                    Text(model.accessDenied ? "I've granted access — start" : "Start sifting")
+                        .frame(minWidth: 180)
+                }
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
+            .disabled(model.sizeLoading)
         }
         .padding(40)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -128,6 +142,11 @@ struct SiftView: View {
             HStack {
                 positionText
                     .monospacedDigit()
+                if let size = model.currentAssetSizeText {
+                    Text(size)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                }
                 Spacer()
                 Text("deleted \(model.deletedCount)   ·   kept \(model.keptCount)   ·   to album \(model.albumCount)")
                     .foregroundStyle(.secondary)
@@ -138,6 +157,12 @@ struct SiftView: View {
             positionText
                 .monospacedDigit()
                 .font(.callout)
+            if let size = model.currentAssetSizeText {
+                Text(size)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+                    .font(.caption)
+            }
             Text("deleted \(model.deletedCount) · kept \(model.keptCount) · album \(model.albumCount)")
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
@@ -506,11 +531,13 @@ struct SummaryView: View {
             .frame(maxWidth: 520, alignment: .leading)
 
             HStack(spacing: 16) {
-                Button("Sift again (reshuffle remaining)") {
-                    Task { await model.reshuffleRemaining() }
+                if model.mode == .random {
+                    Button("Sift again (reshuffle remaining)") {
+                        Task { await model.reshuffleRemaining() }
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(model.index >= model.queue.count)
                 }
-                .buttonStyle(.bordered)
-                .disabled(model.index >= model.queue.count)
 
                 Button("Back to start") {
                     model.queue = []

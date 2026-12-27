@@ -90,12 +90,42 @@ enum PhotoData {
         }
         #endif
     }
+
+    /// Byte size of an asset's original file: exact when the OS exposes it
+    /// (PHAssetResource.dataSize, macOS/iOS 27+), otherwise a rough estimate.
+    static func byteInfo(for asset: PHAsset) -> (bytes: Int64, exact: Bool) {
+        if let resource = bestResource(for: asset) {
+            #if os(macOS)
+            if #available(macOS 27.0, *) {
+                if let size = resource.dataSize { return (Int64(size), true) }
+            }
+            #else
+            if #available(iOS 27.0, *) {
+                if let size = resource.dataSize { return (Int64(size), true) }
+            }
+            #endif
+        }
+        // Fallback estimate from resolution / duration.
+        let pixels = Double(asset.pixelWidth * asset.pixelHeight)
+        if asset.mediaType == .video {
+            // Roughly 0.15 bytes per pixel-second for HEVC/H.264 phone video.
+            return (Int64(pixels * max(asset.duration, 1) * 0.15), false)
+        }
+        // ~2 bytes/pixel average for JPEG/HEIC stills.
+        return (Int64(pixels * 2), false)
+    }
 }
 
 enum SifterState {
     case idle
     case sifting
     case done
+}
+
+enum SiftMode: String, CaseIterable, Identifiable {
+    case random = "Random order"
+    case bySize = "Largest first"
+    var id: String { rawValue }
 }
 
 enum SifterError: LocalizedError {
@@ -122,6 +152,12 @@ final class SifterModel {
     var queue: [PHAsset] = []
     var index: Int = 0
     var albums: [PHAssetCollection] = []
+
+    var mode: SiftMode = .random
+    // Exact/estimated byte sizes for assets in the current session, keyed by localIdentifier.
+    var assetSizes: [String: (bytes: Int64, exact: Bool)] = [:]
+    var sizeLoading: Bool = false
+    var sizeLoadFraction: Double = 0
 
     var busy: Bool = false
     var errorMessage: String?
@@ -171,6 +207,16 @@ final class SifterModel {
         return Double(index) / Double(queue.count)
     }
 
+    /// Size of the currently displayed asset, formatted for the header.
+    var currentAssetSizeText: String? {
+        guard let asset = currentAsset,
+              let info = assetSizes[asset.localIdentifier] else { return nil }
+        let formatter = ByteCountFormatter()
+        formatter.countStyle = .file
+        let text = formatter.string(fromByteCount: info.bytes)
+        return info.exact ? text : "≈ \(text)"
+    }
+
     // MARK: - Authorization
 
     func checkAccess() async {
@@ -208,13 +254,50 @@ final class SifterModel {
             errorMessage = "No photos found."
             return
         }
-        queue = assets.shuffled()
+        if mode == .bySize {
+            await startBySize(assets)
+        } else {
+            queue = assets.shuffled()
+            beginSession()
+        }
+    }
+
+    private func startBySize(_ assets: [PHAsset]) async {
+        sizeLoading = true
+        sizeLoadFraction = 0
+        assetSizes = [:]
+        let total = assets.count
+        let ordered: [(PHAsset, (bytes: Int64, exact: Bool))] = await withCheckedContinuation { continuation in
+            DispatchQueue.global(qos: .userInitiated).async {
+                var results: [(PHAsset, (bytes: Int64, exact: Bool))] = []
+                results.reserveCapacity(total)
+                for (offset, asset) in assets.enumerated() {
+                    results.append((asset, PhotoData.byteInfo(for: asset)))
+                    if offset % 200 == 0 {
+                        let fraction = Double(offset) / Double(total)
+                        Task { @MainActor in self.sizeLoadFraction = fraction }
+                    }
+                }
+                continuation.resume(returning: results)
+            }
+        }
+        assetSizes = Dictionary(
+            uniqueKeysWithValues: ordered.map { ($0.0.localIdentifier, $0.1) }
+        )
+        queue = ordered
+            .sorted { $0.1.bytes > $1.1.bytes }
+            .map { $0.0 }
+        sizeLoading = false
+        beginSession()
+    }
+
+    private func beginSession() {
         index = 0
         deletedCount = 0
         keptCount = 0
         albumCount = 0
         deleteArmed = false
-        await refreshAlbums()
+        Task { await refreshAlbums() }
         state = .sifting
     }
 
